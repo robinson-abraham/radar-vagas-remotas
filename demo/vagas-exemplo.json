@@ -1,0 +1,37 @@
+{
+  "demo": true,
+  "jobs": [
+    {
+      "id": 11001,
+      "title": "Network Operations Analyst",
+      "company_name": "Empresa fictícia A",
+      "candidate_required_location": "Brazil",
+      "url": "https://remotive.com/remote-jobs/exemplo/network-operations-11001",
+      "publication_date": "2026-12-01T11:00:00"
+    },
+    {
+      "id": 11002,
+      "title": "IT Support Specialist",
+      "company_name": "Empresa fictícia B",
+      "candidate_required_location": "LATAM, Europe",
+      "url": "https://remotive.com/remote-jobs/exemplo/it-support-11002",
+      "publication_date": "2026-12-02T08:00:00"
+    },
+    {
+      "id": 11003,
+      "title": "Infrastructure Engineer",
+      "company_name": "Empresa fictícia C",
+      "candidate_required_location": "USA only",
+      "url": "https://remotive.com/remote-jobs/exemplo/infrastructure-11003",
+      "publication_date": "2026-12-02T09:00:00"
+    },
+    {
+      "id": 11004,
+      "title": "Product Designer",
+      "company_name": "Empresa fictícia D",
+      "candidate_required_location": "Worldwide",
+      "url": "https://remotive.com/remote-jobs/exemplo/product-designer-11004",
+      "publication_date": "2026-12-02T10:00:00"
+    }
+  ]
+}
