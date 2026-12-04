@@ -74,12 +74,18 @@ python -m unittest -v
 
 ![Captura da saída real do radar, mostrando a quantidade de vagas lidas e um resultado compatível](demo/resultado.png)
 
-**Roteiro de demonstração ao vivo (2 min)**
+Em 4 de dezembro de 2026, o script processou 16 vagas válidas e enviou uma ao Discord. Ao processar novamente o mesmo lote, registrou que não havia vagas inéditas.
 
-1. Roda `python radar.py --log-file data/radar.log` usando um canal e um histórico reservados para a apresentação. Mostra o resumo chegando ao Discord e abre o link de um anúncio.
-2. Repete a mesma execução. Quando todas as vagas compatíveis do lote já foram enviadas, o log registra que não há vagas inéditas. Se a consulta ao vivo não encontrar resultados, usa em `--input` uma resposta real guardada antes da apresentação e um histórico de demonstração escolhido com `--state`. O arquivo fictício do repositório funciona apenas em modo de prévia.
+![Log de execução real confirmando a entrega de uma vaga ao Discord](demo/envio-confirmado.png)
 
-Podes guardar uma resposta real de antemão com `New-Item -ItemType Directory -Force data` seguido de `curl.exe -fsS https://remotive.com/api/remote-jobs -o data/remotive-demo.json`. Em seguida, usa `python radar.py --input data/remotive-demo.json --state data/demo.sqlite3` para repetir a demonstração com o mesmo lote. O Discord usado no teste deve ser um canal próprio.
+**Roteiro de apresentação (5 min)**
+
+1. **Problema (1 min).** Mostra quanto trabalho manual dá consultar anúncios e conferir quais aceitam candidaturas do Brasil. Explica o recorte por área e região.
+2. **Arquitetura (1 min).** Abre o GitHub e segue o fluxo do diagrama. O Remotive fornece o JSON, o Python aplica os filtros, o SQLite guarda o histórico e o Discord recebe o resumo.
+3. **Demonstração ao vivo (2 min).** Dispara o envio com um histórico reservado para a apresentação. Abre a mensagem no canal e mostra o link original. Repete com o mesmo lote para demonstrar a deduplicação. Para esta parte, basta uma vaga elegível no lote ou um limite de envio que cubra todas as vagas elegíveis da amostra.
+4. **Perguntas (1 min).** Prepara-te para mostrar onde mudar uma palavra-chave, explicar quando um ID é salvo no SQLite e indicar onde ficam a credencial do webhook e os logs.
+
+Para a demonstração, podes guardar uma resposta real de antemão com `New-Item -ItemType Directory -Force data` seguido de `curl.exe -fsS https://remotive.com/api/remote-jobs -o data/remotive-demo.json`. Usa `python radar.py --input data/remotive-demo.json --state data/demo.sqlite3` para repetir a demonstração com o mesmo lote. A prévia com o mesmo arquivo mostra quantas vagas passam pelo filtro. O arquivo fictício do repositório funciona apenas em modo de prévia.
 
 ## 6. Melhorias futuras
 
